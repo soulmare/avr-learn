@@ -73,6 +73,20 @@ When adding or adapting an example from the book:
    OUT _SFR_IO_ADDR(SPL), r16
    ```
 
+   For flash data read with `LPM`, GNU assembler labels in `.text` are byte
+   addresses, and `LPM` expects a byte address in Z. Therefore, convert a book
+   expression such as `MYDATA << 1` to the direct label form:
+
+   ```asm
+   LDI ZH, hi8(MYDATA)
+   LDI ZL, lo8(MYDATA)
+   LPM r20, Z+
+   ```
+
+   Do not use `pm(MYDATA)` for `LPM`; `pm(...)` produces the word address and
+   would make Z point to the wrong byte. Verify the resolved address in the
+   disassembly, especially when the data uses a fixed `.ORG` address.
+
 6. Initialize the stack pointer before using `CALL`, `RCALL`, `PUSH`, `POP`, or
    `RET`. There is no C runtime startup code because exercises are linked with
    `-nostdlib`.
