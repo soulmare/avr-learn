@@ -63,6 +63,15 @@ When adding or adapting an example from the book:
    OUT _SFR_IO_ADDR(PORTB), r16
    ```
 
+   For EEPROM examples, adapt the book's ATmega32 control-bit names to the
+   ATmega328P names supplied by `<avr/io.h>`: use `EEPE` instead of `EEWE`
+   when polling or starting an EEPROM write, and use `EEMPE` instead of
+   `EEMWE` for the master-write-enable step. The EEPROM data and address
+   registers retain the names `EEDR`, `EEARL`, and `EEARH`. In GNU assembler,
+   write EEPROM data with a `.section .eeprom` section and `.byte` (rather
+   than book-style `.ESEG` and `.DB`), retaining `.ORG 0` when the example
+   specifies the EEPROM address explicitly.
+
 5. Replace book-style `HIGH(...)` and `LOW(...)` expressions with GNU forms
    such as `hi8(...)` and `lo8(...)` when initializing multi-byte addresses:
 

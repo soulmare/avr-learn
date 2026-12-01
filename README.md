@@ -82,6 +82,17 @@ $sp
 $sreg
 ```
 
+The Memory Inspector uses AVR-GDB's logical memory-space offsets. Use these
+starting addresses when opening a memory view:
+
+```text
+0x000000   Flash (program memory)
+0x800000   SRAM and data memory
+0x810000   EEPROM
+```
+
+EEPROM is a separate memory space, and whether `0x810000` can be read depends on the simulator or debug adapter.
+
 ### End a VS Code session
 
 Use the **Stop** button in the Debug toolbar. This stops the debugger and the
