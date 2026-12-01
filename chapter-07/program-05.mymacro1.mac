@@ -1,0 +1,18 @@
+; Macro definitions for Program 5.
+
+.macro LOADIO io_register, value
+    LDI r20, \value
+    OUT _SFR_IO_ADDR(\io_register), r20
+.endm
+
+;--------------------------time delay macro
+.macro DELAY counter, value
+    LDI \counter, \value
+BACK\@:
+    NOP
+    NOP
+    NOP
+    NOP
+    DEC \counter
+    BRNE BACK\@
+.endm
